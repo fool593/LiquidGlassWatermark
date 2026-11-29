@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>交互实验室 Motion Lab — Liquid Glass Watermark</title>
+<meta name="description" content="18 种弹簧物理与液态玻璃交互动效：卡片放大、选中展开、标签滑动、卡片甩动、菜单、主题脉冲、下拉刷新、滚动收缩、骨架屏、浮动标签、拖拽排序、滑动删除、侧滑返回、视差头图、吸顶分类、底部导航、抽屉、吸顶标题。" />
+<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+<script>
+(function(){try{var t=localStorage.getItem('lg-theme');if(!t)t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="./assets/motion.css" />
+</head>
+<body>
+<div class="m-aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<header class="m-top">
+  <a class="m-back" href="./">← 返回下载站</a>
+  <div class="m-top-title"><b>交互实验室</b><span>Motion Lab · 18 种弹簧与玻璃动效</span></div>
+  <button class="m-theme" id="mTheme" type="button" aria-label="切换主题">◐ <span>主题</span></button>
+</header>
+
+<main class="m-main">
+  <section class="m-intro">
+    <h1>把每一次点击，<em>变成一次呼吸</em></h1>
+    <p>18 个可直接上手体验的交互原型。全部为原生 HTML / CSS / JavaScript 实现，弹簧曲线、手势物理与液态玻璃材质统一调校。点选下方任意实验进入。</p>
+  </section>
+
+  <nav class="m-nav" id="mNav" aria-label="实验导航"></nav>
+
+  <div class="m-stage" id="mStage">
+
+    <!-- ============ 1 点击卡片放大 ============ -->
+    <section class="demo" id="d1" data-index="1">
+      <div class="demo-head"><span class="demo-no">01</span><div><h2>点击卡片放大</h2><p>FLIP 过渡：容器边界与圆角连续扩张，图表 / 图标 / 核心指标从预览位平滑重排到全屏，返回时弹簧缩回原位。</p></div></div>
+      <div class="demo-body">
+        <div class="stage-surface">
+          <div class="d1-grid" id="d1Grid">
+            <button class="mcard" data-key="speed" type="button"><span class="mcard-ico">⚡</span><span class="mcard-label">导出速度</span><b class="mcard-val">6.2<small>×</small></b><svg class="mcard-spark" viewBox="0 0 100 32" preserveAspectRatio="none"><path d="M0 26 L14 22 L28 24 L42 14 L56 18 L70 8 L84 12 L100 3" /></svg></button>
+            <button class="mcard" data-key="quality" type="button"><span class="mcard-ico">🧊</span><span class="mcard-label">折射精度</span><b class="mcard-val">98<small>%</small></b><svg class="mcard-spark" viewBox="0 0 100 32" preserveAspectRatio="none"><path d="M0 20 L16 18 L32 19 L48 11 L64 13 L80 7 L100 6" /></svg></button>
+            <button class="mcard" data-key="battery" type="button"><span class="mcard-ico">🔋</span><span class="mcard-label">功耗占比</span><b class="mcard-val">4.1<small>%</small></b><svg class="mcard-spark" viewBox="0 0 100 32" preserveAspectRatio="none"><path d="M0 10 L14 12 L28 11 L42 18 L56 17 L70 24 L84 22 L100 27" /></svg></button>
+          </div>
+          <div class="d1-overlay" id="d1Overlay" aria-hidden="true">
+            <button class="d1-back" id="d1Back" type="button">← 返回网格</button>
+            <div class="d1-detail" id="d1Detail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2 选中展开 ============ -->
+    <section class="demo" id="d2" data-index="2">
+      <div class="demo-head"><span class="demo-no">02</span><div><h2>选中展开</h2><p>点击新项时旧项同步折叠；高度平滑变化，副标题与勾选图标淡入，背景过渡到该难度强调色，相邻条目沿垂直轴弹性让位。</p></div></div>
+      <div class="demo-body">
+        <div class="stage-surface narrow">
+          <div class="d2-list" id="d2List">
+            <div class="d2-item" data-color="#4f7df0"><div class="d2-row"><span class="d2-check">✓</span><span class="d2-name">入门 · Starter</span><span class="d2-hint">适合刚上手</span></div><div class="d2-panel"><p>基础折射与高光预设，参数收敛为 3 个滑块，导出走通用快路径。</p></div></div>
+            <div class="d2-item" data-color="#7a4ff0"><div class="d2-row"><span class="d2-check">✓</span><span class="d2-name">进阶 · Pro</span><span class="d2-hint">最常用</span></div><div class="d2-panel"><p>UV 折射、色散与菲涅尔边缘光全部开放，HIGH/LOW 双档位实时切换。</p></div></div>
+            <div class="d2-item" data-color="#f0597a"><div class="d2-row"><span class="d2-check">✓</span><span class="d2-name">高级 · Master</span><span class="d2-hint">精细调校</span></div><div class="d2-panel"><p>逐参数微调内部放大与高光曲线，支持配置导出与复用，适合批量出片。</p></div></div>
+            <div class="d2-item" data-color="#10a37f"><div class="d2-row"><span class="d2-check">✓</span><span class="d2-name">大师 · Studio</span><span class="d2-hint">极限画质</span></div><div class="d2-panel"><p>全量 AGSL 着色器管线，离屏层缓存拉满，保留每一处光学细节。</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3 标签页滑动 ============ -->
+    <section class="demo" id="d3" data-index="3">
+      <div class="demo-head"><span class="demo-no">03</span><div><h2>标签页滑动</h2><p>水平拖动切换页面，指示器随手势变形滑动；获得焦点时标签展开，图标旁淡入文字标签。</p></div></div>
+      <div class="demo-body">
+        <div class="stage-surface">
+          <div class="phone d3-phone">
+            <div class="d3-tabs" id="d3Tabs">
+              <span class="d3-ind" id="d3Ind"></span>
+              <button class="d3-tab on" data-i="0" type="button"><span class="d3-ico">◈</span><span class="d3-txt">概览</span></button>
+              <button class="d3-tab" data-i="1" type="button"><span class="d3-ico">✦</span><span class="d3-txt">光学</span></button>
+              <button class="d3-tab" data-i="2" type="button"><span class="d3-ico">◐</span><span class="d3-txt">性能</span></button>
+              <button class="d3-tab" data-i="3" type="button"><span class="d3-ico">⚙</span><span class="d3-txt">设置</span></button>
+            </div>
+            <div class="d3-viewport" id="d3Viewport">
+              <div class="d3-pages" id="d3Pages">
+                <div class="d3-page"><h3>概览</h3><p>真实折射光学，不是贴纸。</p><div class="d3-stat">8.0+ 全系支持</div></div>
+                <div class="d3-page"><h3>光学</h3><p>UV 折射 / 内部放大 / 色散 / 菲涅尔边缘光。</p><div class="d3-stat">HIGH / LOW 双档</div></div>
+                <div class="d3-page"><h3>性能</h3><p>离屏层缓存与 GPU 硬编快路径。</p><div class="d3-stat">导出提速 6.2×</div></div>
+                <div class="d3-page"><h3>设置</h3><p>字体、主题、语言，全局即时生效。</p><div class="d3-stat">中 / EN / हिन्दी</div></div>
+              </div>
+            </div>
+            <p class="d3-tip">← 左右拖动切换 →</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4 卡片堆叠甩动 ============ -->
+    <section class="demo" id="d4" data-index="4">
+      <div class="demo-head"><span class="demo-no">04</span><div><h2>卡片堆叠甩动</h2><p>顶部卡随横向位移倾斜；松手速度超阈值沿手势方向飞出，下一张从 0.95 放大补位，未达阈值弹簧回弹。</p></div></div>
+      <div class="demo-body">
+        <div class="stage-surface">
+          <div class="d4-stack" id="d4Stack">
+            <div class="d4-card" style="--i:0;--c:#4f7df0"><span>🧊</span><b>液态玻璃光学</b><p>UV 折射 · 色散 · 边缘光</p></div>
+            <div class="d4-card" style="--i:1;--c:#7a4ff0"><span>🖼</span><b>照片水印</b><p>4 种布局 · 14 种 Logo</p></div>
+            <div class="d4-card" style="--i:2;--c:#10a37f"><span>🎬</span><b>视频水印</b><p>GPU 硬编 · 线性导出</p></div>
+            <div class="d4-card" style="--i:3;--c:#f0597a"><span>🎞</span><b>动态照片</b><p>双格式 · 5 秒规范</p></div>
+          </div>
+          <button class="m-btn" id="d4Reset" type="button">重置卡片堆</button>
+          <p class="d4-tip" id="d4Tip">拖住卡片左右甩动</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5 点击菜单弹出 ============ -->
+    <section class="demo" id="d5" data-index="5">
+      <div class="demo-head"><span class="demo-no">05</span><div><h2>点击菜单弹出</h2><p>点击 FAB 展开 3×3 快捷网格；关闭时按钮内 ✕ 随菜单折叠旋转，网格缩小淡出，背景虚化消散，主界面清晰呈现。</p></div></div>
+      <div class="demo-body">
+        <div class="stage-surface">
+          <div class="phone d5-phone">
+            <div class="d5-main">
+              <span class="d5-kicker">主界面</span>
+              <h3>一切就绪</h3>
+              <p>点击右下角按钮，体验菜单的展开与收拢。</p>
+            </div>
+            <div class="d5-backdrop" id="d5Backdrop"></div>
+            <div class="d5-grid" id="d5Grid">
+              <button type="button">🖼<span>相册</span></button><button type="button">✦<span>光学</span></button><button type="button">Aa<span>文字</span></button>
+              <button type="button">⌖<span>位置</span></button><button type="button">◫<span>布局</span></button><button type="button">⚙<span>设置</span></button>
+              <button type="button">↻<span>重做</span></button><button type="button">↶<span>撤销</span></button><button type="button">⬇<span>导出</span></button>
+            </div>
+            <button class="d5-fab" id="d5Fab" type="button" aria-label="快捷菜单">＋</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6 深色模式切换脉冲 ============ -->
+    <section class="demo" id="d6" data-index="6">
+      <div class="demo-head"><span class="demo-no">06</span><div><h2>深色模式切换脉冲</h2><p>选中单选按钮，圆形扩散从点击点迅速覆盖整屏，背景与文本颜色在新主题中平滑过渡。</p></div></div>
+      <div class="demo-body">
+        <div class="stage-surface narrow">
+          <div class="d6-box" id="d6Box">
+            <span class="d6-kicker">外观模式</span>
+            <label class="d6-opt"><input type="radio" name="d6" value="light" /><span class="d6-dot"></span><span><b>浅色</b><small>明亮通透的玻璃质感</small></span></label>
+            <label class="d6-opt"><input type="radio" name="d6" value="dark" checked /><span class="d6-dot"></span><span><b>深色</b><small>低光环境下的沉浸观感</small></span></label>
+            <label class="d6-opt"><input type="radio" name="d6" value="auto" /><span class="d6-dot"></span><span><b>跟随系统</b><small>根据设备外观自动切换</small></span></label>
+          </div>
+          <p class="muted">当前：<b id="d6State">跟随页面主题</b></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7 弹性下拉刷新 ============ -->
+    <section class="demo" id="d7" data-index="7">
+      <div class="demo-head"><span class="demo-no">07</span><div><h2>弹性下拉刷新</h2><p>拉动距离按阻尼衰减，刷新图标旋转跟随进度；松手超过阈值触发加载，完成后弹簧回弹归位。</p></div></div>
+      <div class="demo-body">
+        <div class="stage-surface">
+          <div class="phone d7-phone">
+            <div class="d7-refresh" id="d7Refresh"><span class="d7-ico" id="d7Ico">↻</span><span id="d7Txt">下拉刷新</span></div>
+            <div class="d7-scroll" id="d7Scroll">
+              <div class="d7-list" id="d7List"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8 大标题滚动收缩 ============ -->
+    <section class="demo" id="d8" data-index="8">
+      <div class="demo-head"><span class="demo-no">08</span><div><h2>大标题滚动收缩</h2><p>顶部大标题字号与位置随滚动连续变化，到达阈值时收进导航栏；导航栏背景由透明渐变为毛玻璃。</p></div></div>
+      <div class="demo-body">
+        <div class="stage-surface">
+          <div class="phone d8-phone">
+            <div class="d8-nav" id="d8Nav"><span>探索之旅</span></div>
+            <div class="d8-scroll" id="d8Scroll">
+              <h2 class="d8-title" id="d8Title">探索之旅</h2>
+              <div class="d8-content">
+                <div class="d8-block"></div><p>液态玻璃的真实折射，来自对背景的连续采样与弯曲。</p>
+                <div class="d8-block alt"></div><p>低版本不降级成磨砂，高版本用满光学——全系安卓都是能透过它看世界的玻璃。</p>
+                <div class="d8-block"></div><p>照片不上传，所有处理都在本机完成。</p>
+                <div class="d8-block alt"></div><p>继续向下滚动，观察标题如何收进导航栏。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 9 骨架屏扫光渐显 ============ -->
+    <section class="demo" id="d9" data-index="9">
+      <div class="demo-head"><span class="demo-no">09</span><div><h2>骨架屏扫光渐显</h2><p>加载时用与真实布局一致的骨架屏，从左到右循环扫光；数据返回后内容与骨架交叉淡入，布局零跳动。</p></div></div>
+      <div class="demo-body">
+        <div class="stage-surface">
+          <div class="phone d9-phone">
+            <div class="d9-bar"><b>效果列表</b><button class="m-btn small" id="d9Reload" type="button">重新加载</button></div>
+            <div class="d9-wrap" id="d9Wrap">
+              <div class="d9-skeleton" id="d9Skeleton">
+                <div class="d9-row"><i class="sk av"></i><i class="sk l1"></i><i class="sk l2"></i></div>
+                <div class="d9-row"><i class="sk av"></i><i class="sk l1"></i><i class="sk l2"></i></div>
+                <div class="d9-row"><i class="sk av"></i><i class="sk l1"></i><i class="sk l2"></i></div>
+                <div class="d9-row"><i class="sk av"></i><i class="sk l1"></i><i class="sk l2"></i></div>
+              </div>
+              <div class="d9-real" id="d9Real">
+                <div class="d9-row"><i class="av">🧊</i><span><b>液态玻璃光学</b><small>UV 折射 · 色散</small></span><em>✓</em></div>
+                <div class="d9-row"><i class="av">🖼</i><span><b>照片水印</b><small>14 种品牌 Logo</small></span><em>✓</em></div>
+                <div class="d9-row"><i class="av">🎬</i><span><b>视频水印</b><small>GPU 硬编快路径</small></span><em>✓</em></div>
+                <div class="d9-row"><i class="av">🎞</i><span><b>动态照片</b><small>双格式自动截取</small></span><em>✓</em></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 10 浮动标签与错误抖动 ============ -->
+    <section class="demo" id="d10" data-index="10">
+      <div class="demo-head"><span class="demo-no">10</span><div><h2>浮动标签与错误抖动</h2><p>输入框聚焦时占位文字缩小上移成浮动标签；校验失败时水平抖动两三次，边框转红，错误提示从下方淡入滑出。</p></div></div>
+      <div class="demo-body">
+        <div class="stage-surface narrow">
+          <form class="d10-form" id="d10Form" novalidate>
+            <div class="d10-field"><input id="d10Email" type="text" autocomplete="off" placeholder=" " /><label for="d10Email">邮箱地址</label><span class="d10-err">请输入有效的邮箱地址</span></div>
+            <div class="d10-field"><input id="d10Pwd" type="password" placeholder=" " /><label for="d10Pwd">密码</label><span class="d10-err">密码至少 6 位</span></div>
+            <button class="m-btn" type="submit">提交表单</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 11 拖拽排序 ============ -->
+    <section class="demo" id="d11" data-index="11">
+      <div class="demo-head"><span class="demo-no">11</span><div><h2>拖拽排序</h2><p>长按条目进入拖拽，放大到 1.03 并加深阴影；经过时其他条目弹簧让出位置，松手吸附落入新位置。</p></div></div>
+      <div class="demo-body">
+        <div class="stage-surface narrow">
+          <p class="muted">长按任意条目（约 350ms）后拖动</p>
+          <div class="d11-list" id="d11List">
+            <div class="d11-item"><span class="d11-grip">⠿</span><b>01</b><span>液态玻璃光学</span></div>
+            <div class="d11-item"><span class="d11-grip">⠿</span><b>02</b><span>照片水印</span></div>
+            <div class="d11-item"><span class="d11-grip">⠿</span><b>03</b><span>视频水印</span></div>
+            <div class="d11-item"><span class="d11-grip">⠿</span><b>04</b><span>动态照片</span></div>
+            <div class="d11-item"><span class="d11-grip">⠿</span><b>05</b><span>字体与主题</span></div>
+            <div class="d11-item"><span class="d11-grip">⠿</span><b>06</b><span>导出管线</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 12 滑动删除 / 撤销 ============ -->
+    <section class="demo" id="d12" data-index="12">
+      <div class="demo-head"><span class="demo-no">12</span><div><h2>滑动删除 / 撤销</h2><p>左滑条目超过一半宽度自动删除，其余条目平滑补位；底部弹出带撤销按钮的提示条，5 秒后自动消失。</p></div></div>
+      <div class="demo-body">
+        <div class="stage-surface">
+          <div class="phone d12-phone">
+            <div class="d12-list" id="d12List"></div>
+            <div class="d12-toast" id="d12Toast"><span id="d12Msg">已删除 1 项</span><button id="d12Undo" type="button">撤销</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 13 侧滑返回视差 ============ -->
+    <section class="demo" id="d13" data-index="13">
+      <div class="demo-head"><span class="demo-no">13</span><div><h2>侧滑返回视差</h2><p>从左侧边缘右滑，当前页跟随手指平移，上一页以三分之一速度视差跟入，遮罩透明度随进度降低；松手按距离与速度决定返回或回弹。</p></div></div>
+      <div class="demo-body">
+        <div class="stage-surface">
+          <div class="phone d13-phone">
+            <div class="d13-prev" id="d13Prev"><span>← 上一页</span><h3>目录</h3><p>光学 / 照片 / 视频 / 设置</p><div class="d13-lines"></div></div>
+            <div class="d13-cur" id="d13Cur"><div class="d13-grabber"></div><h3>详情页</h3><p>从左边缘向右滑动返回</p><div class="d13-lines alt"></div></div>
+            <div class="d13-mask" id="d13Mask"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 14 视差头图 ============ -->
+    <section class="demo" id="d14" data-index="14">
+      <div class="demo-head"><span class="demo-no">14</span><div><h2>视差头图</h2><p>详情页顶部大图以半速滚动，图片比内容滚得慢；下拉时图片放大，松手弹簧回弹。</p></div></div>
+      <div class="demo-body">
+        <div class="stage-surface">
+          <div class="phone d14-phone">
+            <div class="d14-scroll" id="d14Scroll">
+              <div class="d14-hero" id="d14Hero"><img src="./images/lgm_20261101_202432.webp" alt="液态玻璃水印效果" /></div>
+              <div class="d14-body"><h3>真实折射，不是贴纸</h3><p>背景透过水印会弯曲，像透过一块真正的水滴透镜看世界。</p><p>UV 折射、内部放大、色散与菲涅尔边缘光，全参数可调。</p><p>低版本不降级成磨砂，高版本用满光学——全系安卓都是能透过它看世界的玻璃。</p><p>继续滚动，注意头图移动得比文字慢。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 15 吸顶分类标签 ============ -->
+    <section class="demo" id="d15" data-index="15">
+      <div class="demo-head"><span class="demo-no">15</span><div><h2>吸顶分类标签</h2><p>滚动到哪个分类，指示条就平滑移动到对应标签；点击标签平滑滚动到对应位置。</p></div></div>
+      <div class="demo-body">
+        <div class="stage-surface">
+          <div class="phone d15-phone">
+            <div class="d15-tabs" id="d15Tabs"><span class="d15-ind" id="d15Ind"></span><button type="button">光学</button><button type="button">照片</button><button type="button">视频</button><button type="button">设置</button></div>
+            <div class="d15-scroll" id="d15Scroll">
+              <section class="d15-sec" data-cat="0"><h3>光学</h3><p>UV 折射</p><p>内部放大</p><p>色散与边缘光</p><p>菲涅尔高光</p></section>
+              <section class="d15-sec" data-cat="1"><h3>照片</h3><p>4 种布局</p><p>14 种品牌 Logo</p><p>自定义 Logo 导入</p><p>中英印三语界面</p></section>
+              <section class="d15-sec" data-cat="2"><h3>视频</h3><p>GPU 硬编快路径</p><p>逐帧兜底</p><p>长视频线性导出</p><p>统一出口不跳变</p></section>
+              <section class="d15-sec" data-cat="3"><h3>设置</h3><p>默认 / 系统字体</p><p>浅色 / 深色主题</p><p>语言切换</p><p>引导与知会条款</p></section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 16 底部导航切换 ============ -->
+    <section class="demo" id="d16" data-index="16">
+      <div class="demo-head"><span class="demo-no">16</span><div><h2>底部导航切换</h2><p>胶囊像水滴一样流向新 Tab：前沿先到、后沿慢半拍，中途拉长压扁，最终带轻微回弹停稳；图标先缩后弹，文字渐变，内容沿点击方向轻推淡入。</p></div></div>
+      <div class="demo-body">
+        <div class="stage-surface">
+          <div class="phone d16-phone">
+            <div class="d16-viewport" id="d16Viewport">
+              <div class="d16-page on"><span class="d16-em">◈</span><h3>概览</h3><p>真实折射光学，不是贴纸。</p></div>
+              <div class="d16-page"><span class="d16-em">✦</span><h3>光学</h3><p>全参数可调的玻璃材质。</p></div>
+              <div class="d16-page"><span class="d16-em">⚡</span><h3>性能</h3><p>GPU 硬编，导出提速。</p></div>
+              <div class="d16-page"><span class="d16-em">⚙</span><h3>设置</h3><p>字体、主题与语言。</p></div>
+            </div>
+            <nav class="d16-nav" id="d16Nav"><span class="d16-pill" id="d16Pill"></span>
+              <button class="on" type="button" data-i="0"><i>◈</i><span>概览</span></button>
+              <button type="button" data-i="1"><i>✦</i><span>光学</span></button>
+              <button type="button" data-i="2"><i>⚡</i><span>性能</span></button>
+              <button type="button" data-i="3"><i>⚙</i><span>设置</span></button>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 17 底部弹窗抽屉 ============ -->
+    <section class="demo" id="d17" data-index="17">
+      <div class="demo-head"><span class="demo-no">17</span><div><h2>底部弹窗抽屉</h2><p>抽屉用弹簧从底部升起，背后页面缩到 0.92 倍、变圆角并压暗；抽屉可上下拖动，上拖有阻力，下拖超过 1/3 或快速一甩即关闭，否则弹回。</p></div></div>
+      <div class="demo-body">
+        <div class="stage-surface">
+          <div class="phone d17-phone">
+            <div class="d17-page" id="d17Page">
+              <h3>主界面</h3>
+              <p>玻璃参数 · 照片预览 · 导出</p>
+              <button class="m-btn" id="d17Open" type="button">打开抽屉</button>
+            </div>
+            <div class="d17-backdrop" id="d17Backdrop"></div>
+            <div class="d17-sheet" id="d17Sheet">
+              <div class="d17-handle" id="d17Handle"><i></i></div>
+              <h3>玻璃参数</h3>
+              <div class="d17-slider"><span>折射强度</span><i></i></div>
+              <div class="d17-slider"><span>内部放大</span><i></i></div>
+              <div class="d17-slider"><span>边缘高光</span><i></i></div>
+              <p class="d17-tip">上下拖动抽屉试试</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 18 吸顶标题 ============ -->
+    <section class="demo" id="d18" data-index="18">
+      <div class="demo-head"><span class="demo-no">18</span><div><h2>吸顶标题</h2><p>上滑时头图以 0.5 倍速度视差移动并压暗，大标题边缩小边飞进导航栏，导航栏背景渐变成毛玻璃；顶部下拉头图放大，滑到一半松手按速度自动收到底或弹回展开。</p></div></div>
+      <div class="demo-body">
+        <div class="stage-surface">
+          <div class="phone d18-phone">
+            <div class="d18-nav" id="d18Nav"><span id="d18NavTitle">液态玻璃</span></div>
+            <div class="d18-scroll" id="d18Scroll">
+              <div class="d18-hero" id="d18Hero"><img src="./images/lgm_20261101_202432.webp" alt="液态玻璃效果" /></div>
+              <h2 class="d18-title" id="d18Title">液态玻璃</h2>
+              <div class="d18-body"><p>这层玻璃是真的——背景透过水印会弯曲，像透过一块真正的水滴透镜看世界。</p><p>UV 折射 / 内部放大 / 色散 / 菲涅尔边缘光，全参数可调。</p><p>不联网 · 照片不上传 · 免注册 · 无广告。</p><p>向上滚动，观察标题飞入导航栏。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script src="./assets/motion.js"></script>
+</body>
+</html>
